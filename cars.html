@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and compare premium sports cars, luxury coupes and supercars at Redline Motors in Mardan, Pakistan.">
+    <meta property="og:title" content="Our Cars | Redline Motors">
+    <meta property="og:description" content="Find your perfect drive from our collection of premium performance cars.">
+    <meta property="og:type" content="website">
+    <title>Our Cars | Redline Motors</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">REDLINE <span>MOTORS</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="cars.html">Our Cars</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#brands">Brands</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="index.html#contact" class="nav-btn ms-lg-4">Book a Test Drive</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="cars-hero">
+        <div class="container">
+            <div class="cars-hero-content">
+                <span class="cars-label">THE REDLINE COLLECTION</span>
+                <h1>FIND YOUR <span>PERFECT DRIVE.</span></h1>
+                <p>Explore our hand-picked collection of luxury, performance and supercars.</p>
+                <a href="#car-collection" class="hero-btn">BROWSE THE COLLECTION</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cars-trust-strip" aria-label="Showroom benefits">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-lg-3"><strong>Quality Checked</strong><span>Every vehicle inspected</span></div>
+                <div class="col-6 col-lg-3"><strong>Verified Listings</strong><span>Clear vehicle details</span></div>
+                <div class="col-6 col-lg-3"><strong>Flexible Finance</strong><span>Ask about payment plans</span></div>
+                <div class="col-6 col-lg-3"><strong>Personal Service</strong><span>Support from our team</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="car-collection" id="car-collection">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span>OUR SHOWROOM</span>
+                <h2>EXPLORE OUR <span>CARS</span></h2>
+                <p>Search, filter and compare the cars in our featured collection.</p>
+            </div>
+
+            <div class="cars-toolbar" aria-label="Search and filter cars">
+                <label class="visually-hidden" for="carSearch">Search by make or model</label>
+                <input type="search" class="form-control" id="carSearch" placeholder="Search make or model">
+                <label class="visually-hidden" for="brandFilter">Filter by brand</label>
+                <select class="form-control" id="brandFilter">
+                    <option value="all">All brands</option>
+                    <option value="ferrari">Ferrari</option>
+                    <option value="lamborghini">Lamborghini</option>
+                    <option value="porsche">Porsche</option>
+                    <option value="bmw">BMW</option>
+                    <option value="mercedes">Mercedes-Benz</option>
+                    <option value="audi">Audi</option>
+                </select>
+                <label class="visually-hidden" for="priceFilter">Filter by price range</label>
+                <select class="form-control" id="priceFilter">
+                    <option value="all">Any price</option>
+                    <option value="under100">Under $100,000</option>
+                    <option value="100to200">$100,000–$200,000</option>
+                    <option value="over200">Over $200,000</option>
+                </select>
+                <label class="visually-hidden" for="sortCars">Sort cars</label>
+                <select class="form-control" id="sortCars">
+                    <option value="featured">Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+            <p class="cars-result-count" id="resultsCount" aria-live="polite"></p>
+            <div class="cars-listing-controls">
+                <p id="favoritesStatus" aria-live="polite"></p>
+                <button class="saved-filter-btn" type="button" id="showFavorites" aria-pressed="false">Show saved cars</button>
+            </div>
+
+            <div class="row g-4" id="carGrid">
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="ferrari" data-price="280000" data-name="Ferrari F8 Tributo">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="Ferrari.jpg" alt="Ferrari F8 Tributo sports car" loading="lazy">
+                            <span class="car-image-badge">SPORTS CAR</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>Ferrari F8 Tributo</h3>
+                            <p>3.9L V8 Twin Turbo · 710 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$280,000</h4><button class="car-detail-btn" type="button" data-car="Ferrari F8 Tributo" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="0" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="ferrari" aria-pressed="false" aria-label="Save Ferrari F8 Tributo to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="ferrari"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="lamborghini" data-price="250000" data-name="Lamborghini Huracan">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="limbo.jpg" alt="Lamborghini Huracan supercar" loading="lazy">
+                            <span class="car-image-badge">SUPERCAR</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>Lamborghini Huracan</h3>
+                            <p>5.2L V10 · 610 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$250,000</h4><button class="car-detail-btn" type="button" data-car="Lamborghini Huracan" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="1" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="lamborghini" aria-pressed="false" aria-label="Save Lamborghini Huracan to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="lamborghini"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="porsche" data-price="120000" data-name="Porsche 911">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="2.jpg" alt="Porsche 911 performance sports car" loading="lazy">
+                            <span class="car-image-badge">SPORTS CAR</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>Porsche 911</h3>
+                            <p>3.0L Flat-Six Turbo · 379 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$120,000</h4><button class="car-detail-btn" type="button" data-car="Porsche 911" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="2" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="porsche" aria-pressed="false" aria-label="Save Porsche 911 to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="porsche"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="bmw" data-price="85000" data-name="BMW M4 Competition">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="BMW M4 Competition coupe" loading="lazy">
+                            <span class="car-image-badge">PERFORMANCE COUPE</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>BMW M4 Competition</h3>
+                            <p>3.0L Twin-Turbo I6 · 503 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$85,000</h4><button class="car-detail-btn" type="button" data-car="BMW M4 Competition" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="3" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="bmw" aria-pressed="false" aria-label="Save BMW M4 Competition to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="bmw"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="mercedes" data-price="115000" data-name="Mercedes AMG GT">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Mercedes-AMG GT luxury performance car" loading="lazy">
+                            <span class="car-image-badge">LUXURY PERFORMANCE</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>Mercedes-AMG GT</h3>
+                            <p>4.0L V8 Biturbo · 523 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$115,000</h4><button class="car-detail-btn" type="button" data-car="Mercedes-AMG GT" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="4" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="mercedes" aria-pressed="false" aria-label="Save Mercedes-AMG GT to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="mercedes"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6 car-listing" data-brand="audi" data-price="160000" data-name="Audi R8 V10">
+                    <article class="car-card">
+                        <div class="car-image">
+                            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Audi R8 V10 supercar" loading="lazy">
+                            <span class="car-image-badge">SUPERCAR</span>
+                        </div>
+                        <div class="car-info">
+                            <h3>Audi R8 V10</h3>
+                            <p>5.2L V10 · 562 hp</p>
+                            <span class="listing-status">Availability: confirm with showroom</span>
+                            <div class="car-bottom"><h4>$160,000</h4><button class="car-detail-btn" type="button" data-car="Audi R8 V10" data-bs-toggle="modal" data-bs-target="#carDetailModal">Details</button></div>
+                            <div class="car-utility-actions">
+                                <button class="gallery-open-btn" type="button" data-gallery-index="5" data-bs-toggle="modal" data-bs-target="#carGalleryModal">View Gallery</button>
+                                <button class="favorite-toggle" type="button" data-favorite="audi" aria-pressed="false" aria-label="Save Audi R8 V10 to favorites">♡ Save</button>
+                            </div>
+                            <label class="compare-toggle"><input class="compare-checkbox" type="checkbox" value="audi"> Add to compare</label>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <p class="no-cars-message" id="noCarsMessage" hidden>No cars match those filters. Try changing your search.</p>
+
+            <div class="compare-panel" id="comparePanel" hidden>
+                <div class="compare-panel-heading">
+                    <h3>Compare selected cars</h3>
+                    <button class="clear-compare-btn" type="button" id="clearCompare">Clear selection</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table compare-table">
+                        <thead><tr><th>Specification</th><th id="compareName0">Car 1</th><th id="compareName1">Car 2</th><th id="compareName2">Car 3</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Price</th><td id="comparePrice0">—</td><td id="comparePrice1">—</td><td id="comparePrice2">—</td></tr>
+                            <tr><th scope="row">Engine &amp; power</th><td id="compareSpec0">—</td><td id="compareSpec1">—</td><td id="compareSpec2">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cars-emi-section" id="carsEmi">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span>PLAN YOUR PURCHASE</span>
+                <h2>MONTHLY PAYMENT <span>ESTIMATE</span></h2>
+                <p>Estimate only, using an example 9% annual interest rate. Actual offers depend on lender approval.</p>
+            </div>
+            <div class="cars-emi-card">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="emiVehicle">Choose a car</label>
+                        <select id="emiVehicle" class="form-control">
+                            <option value="280000">Ferrari F8 Tributo — $280,000</option>
+                            <option value="250000">Lamborghini Huracan — $250,000</option>
+                            <option value="120000">Porsche 911 — $120,000</option>
+                            <option value="85000">BMW M4 Competition — $85,000</option>
+                            <option value="115000">Mercedes-AMG GT — $115,000</option>
+                            <option value="160000">Audi R8 V10 — $160,000</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="emiDownPayment">Down payment ($)</label>
+                        <input type="number" id="emiDownPayment" class="form-control" value="56000" min="0" step="1000">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="emiTerm">Loan term</label>
+                        <select id="emiTerm" class="form-control">
+                            <option value="12">12 months</option>
+                            <option value="24">24 months</option>
+                            <option value="36" selected>36 months</option>
+                            <option value="48">48 months</option>
+                            <option value="60">60 months</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="contact-btn w-100" type="button" id="calculateCarEmi">Calculate</button>
+                    </div>
+                    <div class="col-12">
+                        <p class="cars-emi-result" id="carsEmiResult" aria-live="polite">Choose a car and calculate your estimated monthly payment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cars-finance-cta">
+        <div class="container d-md-flex align-items-center justify-content-between gap-4">
+            <div>
+                <span>MAKE YOUR NEXT MOVE</span>
+                <h2>Need help with financing?</h2>
+                <p>Talk to our team about payment options and booking a test drive.</p>
+            </div>
+            <a class="hero-btn" href="index.html#finance">Explore Finance Options</a>
+        </div>
+    </section>
+
+    <section class="test-drive-section" id="book-test-drive">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span>GET BEHIND THE WHEEL</span>
+                <h2>BOOK A <span>TEST DRIVE</span></h2>
+                <p>Send your preferred car and time to our showroom to arrange an appointment.</p>
+            </div>
+            <form class="test-drive-form" id="testDriveForm">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="testDriveName">Your name</label>
+                        <input class="form-control" type="text" id="testDriveName" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="testDrivePhone">Phone number</label>
+                        <input class="form-control" type="tel" id="testDrivePhone" name="phone" autocomplete="tel" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="testDriveEmail">Email address</label>
+                        <input class="form-control" type="email" id="testDriveEmail" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="testDriveCar">Car of interest</label>
+                        <select class="form-control" id="testDriveCar" name="car" required>
+                            <option value="">Select a car</option>
+                            <option>Ferrari F8 Tributo</option>
+                            <option>Lamborghini Huracan</option>
+                            <option>Porsche 911</option>
+                            <option>BMW M4 Competition</option>
+                            <option>Mercedes-AMG GT</option>
+                            <option>Audi R8 V10</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="testDriveDate">Preferred date</label>
+                        <input class="form-control" type="date" id="testDriveDate" name="date" required>
+                    </div>
+                    <div class="col-12">
+                        <button class="contact-btn" type="submit">PREPARE BOOKING EMAIL</button>
+                        <p id="testDriveStatus" class="form-status" aria-live="polite">This demo prepares an email draft; it does not submit or store your request.</p>
+                        <a id="testDriveEmailLink" class="test-drive-email-link" href="#" hidden>Open email draft to send booking request</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="cars-faq">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span>GOOD TO KNOW</span>
+                <h2>CAR BUYING <span>FAQ</span></h2>
+            </div>
+            <div class="cars-faq-list">
+                <details>
+                    <summary>Can I arrange a test drive?</summary>
+                    <p>Yes. Contact our showroom to confirm vehicle availability and arrange a suitable time.</p>
+                </details>
+                <details>
+                    <summary>Can I ask about financing or trade-ins?</summary>
+                    <p>Yes. Contact our team with the vehicle you are interested in and we can discuss available options.</p>
+                </details>
+                <details>
+                    <summary>Are all cars available for immediate delivery?</summary>
+                    <p>Availability can change. Please contact us to confirm the current status of a specific car.</p>
+                </details>
+            </div>
+            <p class="cars-faq-contact">Have another question? <a href="index.html#contact">Contact Redline Motors</a>.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="cars-footer">
+    <div class="container d-md-flex justify-content-between align-items-center">
+        <p>© 2026 REDLINE MOTORS. All Rights Reserved.</p>
+        <p>Mardan, Pakistan · <a href="mailto:tayyebamalik07@gmail.com">tayyebamalik07@gmail.com</a></p>
+    </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/923199464862" target="_blank" rel="noopener" aria-label="Chat with Redline Motors on WhatsApp">WhatsApp</a>
+
+<div class="modal fade" id="carDetailModal" tabindex="-1" aria-labelledby="carDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content car-detail-modal">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="carDetailTitle">Vehicle details</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalCarName"></p>
+                <p>For current availability, full specifications and a test drive, contact our showroom.</p>
+            </div>
+            <div class="modal-footer">
+                <a class="hero-btn" href="index.html#contact">Contact Us</a>
+                <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="carGalleryModal" tabindex="-1" aria-labelledby="carGalleryTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content car-detail-modal">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="carGalleryTitle">Car gallery</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close gallery"></button>
+            </div>
+            <div class="modal-body">
+                <img class="gallery-modal-image" id="galleryModalImage" src="" alt="">
+                <p class="gallery-image-count" id="galleryImageCount" aria-live="polite"></p>
+            </div>
+            <div class="modal-footer gallery-controls">
+                <button type="button" class="btn btn-outline-light" id="galleryPrevious">Previous car</button>
+                <button type="button" class="btn btn-outline-light" id="galleryNext">Next car</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const listings = Array.from(document.querySelectorAll('.car-listing'));
+    const searchInput = document.getElementById('carSearch');
+    const brandSelect = document.getElementById('brandFilter');
+    const priceSelect = document.getElementById('priceFilter');
+    const sortSelect = document.getElementById('sortCars');
+    const resultCount = document.getElementById('resultsCount');
+    const noCarsMessage = document.getElementById('noCarsMessage');
+    const favoritesStatus = document.getElementById('favoritesStatus');
+    let favoriteKeys = [];
+    let showingFavorites = false;
+
+    try {
+        const storedFavorites = JSON.parse(localStorage.getItem('redline-motors-favorites') || '[]');
+        if (Array.isArray(storedFavorites)) {
+            favoriteKeys = storedFavorites.filter((key) =>
+                Array.from(document.querySelectorAll('.compare-checkbox')).some((checkbox) => checkbox.value === key)
+            );
+        }
+    } catch (error) {
+        favoritesStatus.textContent = 'Saved cars are unavailable in this browser session.';
+    }
+
+    function updateFavoriteButtons() {
+        document.querySelectorAll('.favorite-toggle').forEach((button) => {
+            const isSaved = favoriteKeys.includes(button.dataset.favorite);
+            button.setAttribute('aria-pressed', String(isSaved));
+            button.textContent = isSaved ? '♥ Saved' : '♡ Save';
+        });
+    }
+
+    function updateListings() {
+        const search = searchInput.value.trim().toLowerCase();
+        const brand = brandSelect.value;
+        const priceRange = priceSelect.value;
+        const visibleListings = [];
+
+        listings.forEach((listing) => {
+            const price = Number(listing.dataset.price);
+            const matchesBrand = brand === 'all' || listing.dataset.brand === brand;
+            const matchesSearch = listing.dataset.name.toLowerCase().includes(search);
+            const matchesPrice = priceRange === 'all' ||
+                (priceRange === 'under100' && price < 100000) ||
+                (priceRange === '100to200' && price >= 100000 && price <= 200000) ||
+                (priceRange === 'over200' && price > 200000);
+
+            const matchesSaved = !showingFavorites || favoriteKeys.includes(listing.dataset.brand);
+            listing.hidden = !(matchesBrand && matchesSearch && matchesPrice && matchesSaved);
+            if (!listing.hidden) visibleListings.push(listing);
+        });
+
+        visibleListings.sort((first, second) => {
+            if (sortSelect.value === 'low') return Number(first.dataset.price) - Number(second.dataset.price);
+            if (sortSelect.value === 'high') return Number(second.dataset.price) - Number(first.dataset.price);
+            if (sortSelect.value === 'name') return first.dataset.name.localeCompare(second.dataset.name);
+            return listings.indexOf(first) - listings.indexOf(second);
+        });
+
+        const grid = document.getElementById('carGrid');
+        visibleListings.forEach((listing) => grid.appendChild(listing));
+        resultCount.textContent = 'Showing ' + visibleListings.length + ' of ' + listings.length + ' cars';
+        noCarsMessage.hidden = visibleListings.length !== 0;
+    }
+
+    [searchInput, brandSelect, priceSelect, sortSelect].forEach((control) => {
+        control.addEventListener(control === searchInput ? 'input' : 'change', updateListings);
+    });
+
+    document.getElementById('showFavorites').addEventListener('click', function () {
+        showingFavorites = !showingFavorites;
+        this.setAttribute('aria-pressed', String(showingFavorites));
+        this.textContent = showingFavorites ? 'Show all cars' : 'Show saved cars';
+        updateListings();
+        if (showingFavorites && favoriteKeys.length === 0) {
+            favoritesStatus.textContent = 'You have not saved any cars yet.';
+        } else {
+            favoritesStatus.textContent = favoriteKeys.length + ' saved car' + (favoriteKeys.length === 1 ? '' : 's') + '.';
+        }
+    });
+
+    document.querySelectorAll('.favorite-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+            const key = button.dataset.favorite;
+            const updatedFavorites = favoriteKeys.includes(key)
+                ? favoriteKeys.filter((favorite) => favorite !== key)
+                : favoriteKeys.concat(key);
+
+            try {
+                localStorage.setItem('redline-motors-favorites', JSON.stringify(updatedFavorites));
+                favoriteKeys = updatedFavorites;
+                updateFavoriteButtons();
+                updateListings();
+                favoritesStatus.textContent = favoriteKeys.length + ' saved car' + (favoriteKeys.length === 1 ? '' : 's') + '.';
+            } catch (error) {
+                favoritesStatus.textContent = 'Could not save your favorite. Browser storage may be disabled.';
+            }
+        });
+    });
+
+    const carSpecs = {
+        ferrari: { name: 'Ferrari F8 Tributo', price: '$280,000', spec: '3.9L V8 Twin Turbo · 710 hp' },
+        lamborghini: { name: 'Lamborghini Huracan', price: '$250,000', spec: '5.2L V10 · 610 hp' },
+        porsche: { name: 'Porsche 911', price: '$120,000', spec: '3.0L Flat-Six Turbo · 379 hp' },
+        bmw: { name: 'BMW M4 Competition', price: '$85,000', spec: '3.0L Twin-Turbo I6 · 503 hp' },
+        mercedes: { name: 'Mercedes-AMG GT', price: '$115,000', spec: '4.0L V8 Biturbo · 523 hp' },
+        audi: { name: 'Audi R8 V10', price: '$160,000', spec: '5.2L V10 · 562 hp' }
+    };
+
+    function updateComparison() {
+        const selected = Array.from(document.querySelectorAll('.compare-checkbox:checked'));
+        if (selected.length > 3) {
+            selected[selected.length - 1].checked = false;
+            return;
+        }
+
+        const panel = document.getElementById('comparePanel');
+        panel.hidden = selected.length === 0;
+        for (let index = 0; index < 3; index += 1) {
+            const spec = selected[index] ? carSpecs[selected[index].value] : null;
+            document.getElementById('compareName' + index).textContent = spec ? spec.name : '—';
+            document.getElementById('comparePrice' + index).textContent = spec ? spec.price : '—';
+            document.getElementById('compareSpec' + index).textContent = spec ? spec.spec : '—';
+        }
+    }
+
+    document.querySelectorAll('.compare-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', updateComparison);
+    });
+    document.getElementById('clearCompare').addEventListener('click', () => {
+        document.querySelectorAll('.compare-checkbox').forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+        updateComparison();
+    });
+
+    document.querySelectorAll('.car-detail-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+            document.getElementById('modalCarName').textContent = button.dataset.car;
+        });
+    });
+
+    const galleryItems = listings.map((listing) => {
+        const image = listing.querySelector('.car-image img');
+        return { name: listing.dataset.name, src: image.src, alt: image.alt };
+    });
+    let galleryIndex = 0;
+
+    function showGalleryImage(index) {
+        galleryIndex = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[galleryIndex];
+        document.getElementById('galleryModalImage').src = item.src;
+        document.getElementById('galleryModalImage').alt = item.alt;
+        document.getElementById('carGalleryTitle').textContent = item.name + ' — Collection Gallery';
+        document.getElementById('galleryImageCount').textContent =
+            'Car ' + (galleryIndex + 1) + ' of ' + galleryItems.length;
+    }
+
+    document.querySelectorAll('.gallery-open-btn').forEach((button) => {
+        button.addEventListener('click', () => showGalleryImage(Number(button.dataset.galleryIndex)));
+    });
+    document.getElementById('galleryPrevious').addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+    document.getElementById('galleryNext').addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+
+    document.getElementById('calculateCarEmi').addEventListener('click', () => {
+        const price = Number(document.getElementById('emiVehicle').value);
+        const downPayment = Number(document.getElementById('emiDownPayment').value);
+        const months = Number(document.getElementById('emiTerm').value);
+        const result = document.getElementById('carsEmiResult');
+
+        if (!Number.isFinite(downPayment) || downPayment < 0 || downPayment > price) {
+            result.textContent = 'Enter a down payment between $0 and the car price.';
+            return;
+        }
+
+        const principal = price - downPayment;
+        const monthlyRate = 0.09 / 12;
+        const monthlyPayment = principal === 0
+            ? 0
+            : principal * monthlyRate * Math.pow(1 + monthlyRate, months) /
+              (Math.pow(1 + monthlyRate, months) - 1);
+        result.textContent = 'Estimated payment: $' + monthlyPayment.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + ' / month. Estimate only; lender terms may differ.';
+    });
+
+    const testDriveDate = document.getElementById('testDriveDate');
+    const today = new Date();
+    testDriveDate.min = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+    ].join('-');
+
+    document.getElementById('testDriveForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const subject = 'Test drive request: ' + formData.get('car');
+        const body = [
+            'Test drive request',
+            'Name: ' + formData.get('name'),
+            'Phone: ' + formData.get('phone'),
+            'Email: ' + formData.get('email'),
+            'Car: ' + formData.get('car'),
+            'Preferred date: ' + formData.get('date')
+        ].join('\n');
+        const emailLink = document.getElementById('testDriveEmailLink');
+        emailLink.href = 'mailto:tayyebamalik07@gmail.com?subject=' +
+            encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        emailLink.hidden = false;
+        document.getElementById('testDriveStatus').textContent =
+            'Your email draft is ready. Open it below and press Send in your email app to submit the request.';
+    });
+
+    updateFavoriteButtons();
+    updateListings();
+</script>
+</body>
+</html>
